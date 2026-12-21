@@ -1,0 +1,22 @@
+{
+  "node": "n8n-nodes-orbitech-compliance.orbitechCompliance",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "Finance & Accounting",
+    "Developer Tools",
+    "Utility"
+  ],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://api.orbitechllc.com"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://api.orbitechllc.com/llms.txt"
+      }
+    ]
+  }
+}

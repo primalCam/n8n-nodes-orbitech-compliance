@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-orbitech-compliance",
+  "version": "1.0.0",
+  "description": "n8n community node for Orbitech Compliance & Data — 8 deterministic B2B compliance, financial rail, sanctions, EDI, KYB, SEC EDGAR, SBOM, and domain security engines.",
+  "keywords": [
+    "n8n-community-node-package",
+    "orbitech",
+    "compliance",
+    "sanctions",
+    "e-invoice",
+    "iso20022",
+    "x12",
+    "kyb",
+    "sbom",
+    "ofac-crypto-screening",
+    "wallet-sanctions",
+    "crypto-wallet-screening"
+  ],
+  "license": "MIT",
+  "homepage": "https://api.orbitechllc.com",
+  "author": {
+    "name": "Orbitech LLC",
+    "email": "alphaglobalmedia@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/primalCam/n8n-nodes-orbitech-compliance.git"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "rm -rf dist && tsc && cp nodes/OrbitechCompliance/orbitech.svg dist/nodes/OrbitechCompliance/orbitech.svg && cp nodes/OrbitechCompliance/OrbitechCompliance.node.json dist/nodes/OrbitechCompliance/OrbitechCompliance.node.json",
+    "lint": "eslint nodes credentials package.json",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build && npm run lint && npm test"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/OrbitechApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/OrbitechCompliance/OrbitechCompliance.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.3",
+    "n8n-workflow": "^1.60.0",
+    "typescript": "^5.6.0"
+  },
+  "bugs": {
+    "url": "https://github.com/primalCam/n8n-nodes-orbitech-compliance/issues"
+  }
+}
