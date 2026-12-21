@@ -64,4 +64,24 @@ describe("n8n-nodes-orbitech-compliance", () => {
     const out = await node.execute.call(ctx);
     assert.match(out[0][0].json.error, /402 Payment Required/);
   });
+
+  it("reads optional fields from Additional Fields collections and legacy top-level params", async () => {
+    const node = new OrbitechCompliance();
+    const a = makeMockContext({ resource: "clearScreen", name: "Acme", clearScreenAdditionalFields: { entityType: "vessel", country: "PA" } }, {});
+    await node.execute.call(a.ctx);
+    assert.deepEqual(a.calls[0].opts.body, { name: "Acme", entity_type: "vessel", country: "PA" });
+    const b = makeMockContext({ resource: "clearScreen", name: "Acme", entityType: "individual", country: "US" }, {});
+    await node.execute.call(b.ctx);
+    assert.deepEqual(b.calls[0].opts.body, { name: "Acme", entity_type: "individual", country: "US" });
+    const c = makeMockContext({ resource: "entityProof", entityProofAdditionalFields: { vatNumber: "IE6388047V", lei: "X" } }, {});
+    await node.execute.call(c.ctx);
+    assert.deepEqual(c.calls[0].opts.body, { vat_number: "IE6388047V", lei: "X" });
+  });
+
+  it("wraps API errors in NodeApiError", async () => {
+    const { NodeApiError } = require("n8n-workflow");
+    const node = new OrbitechCompliance();
+    const { ctx } = makeMockContext({ resource: "domainPosture", domain: "example.com" }, new Error("402 Payment Required"));
+    await assert.rejects(() => node.execute.call(ctx), (e) => e instanceof NodeApiError);
+  });
 });

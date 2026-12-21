@@ -10,6 +10,8 @@ export class OrbitechApi implements ICredentialType {
 
 	displayName = 'Orbitech API';
 
+	icon = { light: 'file:orbitech.svg', dark: 'file:orbitech.svg' } as const;
+
 	documentationUrl = 'https://api.orbitechllc.com';
 
 	properties: INodeProperties[] = [

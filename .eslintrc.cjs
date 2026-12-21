@@ -29,6 +29,9 @@ module.exports = {
       extends: ['plugin:n8n-nodes-base/nodes'],
       rules: {
         'n8n-nodes-base/node-execute-block-missing-continue-on-fail': 'error',
+        // The n8n community-node scanner requires NodeConnectionTypes.Main instead of 'main'.
+        'n8n-nodes-base/node-class-description-inputs-wrong-regular-node': 'off',
+        'n8n-nodes-base/node-class-description-outputs-wrong': 'off',
       },
     },
   ],
