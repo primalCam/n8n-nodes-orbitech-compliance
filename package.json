@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-orbitech-compliance",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "n8n community node for Orbitech Compliance & Data \u2014 8 deterministic B2B compliance, financial rail, sanctions, EDI, KYB, SEC EDGAR, SBOM, and domain security engines.",
   "keywords": [
     "n8n-community-node-package",
